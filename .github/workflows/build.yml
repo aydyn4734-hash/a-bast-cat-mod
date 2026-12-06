@@ -1,0 +1,33 @@
+name: Build A Bast Cat Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2'
+
+      - name: Extract project
+        run: unzip -o a_bast_cat_mod_phone_build.zip -d project
+
+      - name: Build mod
+        working-directory: project
+        run: gradle build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: A-Bast-Cat-Mod
+          path: project/build/libs/*.jar
